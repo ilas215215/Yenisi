@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { readFileSync, statSync } from "node:fs";
 import { dirname, join } from "node:path";
 import test from "node:test";
 import { fileURLToPath } from "node:url";
@@ -23,6 +23,7 @@ test("the page does not call the network or embed remote urls", () => {
   assert.match(read("index.html"), /connect-src 'none'/);
   assert.match(read("index.html"), /src="js\/app\.js"/);
   assert.match(read("index.html"), /href="styles\.css"/);
+  assert.match(read("index.html"), /href="kit\/AI-Urun-Videosu-UGC-Kiti\.pdf"/);
 });
 
 test("the interface does not inject html or store the brief", () => {
@@ -41,4 +42,7 @@ test("pages deploy has no secrets and publishes only the static site", () => {
   assert.doesNotMatch(pages, /secrets\.|npm |curl |wget /);
   assert.match(pages, /permissions:/);
   assert.match(pages, /contents: read/);
+  assert.match(pages, /cp -r kit _site\//);
+  const pdf = statSync(join(root, "kit/AI-Urun-Videosu-UGC-Kiti.pdf"));
+  assert.ok(pdf.size > 100000);
 });

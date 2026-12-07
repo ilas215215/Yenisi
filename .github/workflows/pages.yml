@@ -30,6 +30,7 @@ jobs:
           mkdir -p _site/js
           cp index.html styles.css favicon.svg .nojekyll _site/
           cp js/app.js js/prompt.js _site/js/
+          cp -r kit _site/
 
       - name: Setup Pages
         uses: actions/configure-pages@v5
