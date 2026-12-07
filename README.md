@@ -1,5 +1,15 @@
 # AI Product Video Prompt Builder
 
+## Ücretsiz Kit (PDF) / Free Kit (PDF)
+
+Turkish working kit for a short product video: prompt formulas, a 9-format ad grid, this free prompt builder, and a first-customer message template. It describes a method and checklists. It does not promise views or sales.
+
+[AI ile Ürün Videosu / UGC Kiti (PDF)](kit/AI-Urun-Videosu-UGC-Kiti.pdf)
+
+![Preview of the free kit: cover, the 9-format grid, a strengthened prompt, and the first-customer DM template](kit/onizleme.png)
+
+Once GitHub Pages is enabled, the same file is also at `https://ilas215215.github.io/Yenisi/kit/AI-Urun-Videosu-UGC-Kiti.pdf`.
+
 A static page for Shopify and other e-commerce sellers who need a **structured prompt**, a **3–5 shot list**, and **three hook lines** for a short product ad (TikTok, Reels, or Shorts).
 
 Paste the result into the video tool you already use — Grok Imagine, Seedance, Kling, Veo, or similar. The wording is a deterministic template. This project does not call an AI API, and it does not render video.
@@ -30,7 +40,7 @@ node --test
 
 ## Enable GitHub Pages
 
-The site is the files at the repository root. Publishing uses the included workflow, which uploads only the static page (HTML, CSS, JS, and the icon) — not the tests.
+The site is the files at the repository root. Publishing uses the included workflow, which uploads the static page and the `kit/` folder (the PDF and its preview), not the tests.
 
 1. Merge this project to `main` so `.github/workflows/pages.yml` is on the default branch.
 2. In the repository, open **Settings → Pages**.
@@ -62,7 +72,7 @@ This showcase was built with Grok.
 
 Shopify ve diğer e-ticaret satıcılarının kısa dikey ürün reklamları için video araçlarına (Grok Imagine, Seedance, Kling, Veo ve benzerleri) yapıştıracağı düzenli bir prompt, 3–5 planlık bir çekim listesi ve 3 kanca cümlesi yazmasına yardım eden statik bir sayfa. Metin tarayıcıda, aynı girdilerle her zaman aynı sonucu verecek şekilde kurulur. Bir yapay zeka API’si çağrılmaz ve video üretilmez.
 
-Ekran görüntüsü yukarıdadır.
+Ekran görüntüsü yukarıdadır. Ücretsiz kit: [AI ile Ürün Videosu / UGC Kiti (PDF)](kit/AI-Urun-Videosu-UGC-Kiti.pdf).
 
 **Yerelde çalıştırma**
 

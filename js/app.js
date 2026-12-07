@@ -73,6 +73,7 @@ const UI = {
     copiedHook: "Hook copied.",
     privacy: "Runs in your browser. No account, no upload, no tracking.",
     built: "Built with Grok",
+    kitLink: "Free Kit (PDF)",
   },
   tr: {
     docTitle: "AI Ürün Videosu Prompt Oluşturucu",
@@ -144,6 +145,7 @@ const UI = {
     copiedHook: "Kanca kopyalandı.",
     privacy: "Tarayıcıda çalışır. Hesap, yükleme ve izleme yok.",
     built: "Grok ile hazırlandı",
+    kitLink: "Ücretsiz Kit (PDF)",
   },
 };
 
