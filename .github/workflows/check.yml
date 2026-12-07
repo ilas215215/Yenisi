@@ -1,0 +1,23 @@
+name: Check
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Syntax check
+        run: |
+          node --check js/prompt.js
+          node --check js/app.js
+      - name: Test
+        run: node --test
