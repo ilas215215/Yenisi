@@ -35,6 +35,19 @@ test("the interface does not inject html or store the brief", () => {
   assert.match(app, /textContent/);
 });
 
+test("the page shows the realism checklist and credits the source", () => {
+  const html = read("index.html");
+  const app = read("js/app.js");
+  assert.match(html, /class="checklist"/);
+  assert.match(app, /Gerçekçilik kontrol listesi/);
+  assert.match(app, /Doğal cilt: gözenek, hafif çil, göz altı çizgisi, hafif asimetri/);
+  assert.match(app, /Telefon kamerası: hafif sensör greni, doğal netlik düşüşü, aşırı pürüzsüzlük yok/);
+  assert.match(app, /Doğal ışık: pencereden gün ışığı, arkada sıcak bir ampul/);
+  assert.match(app, /Ürün: gerçek malzeme dokusu, plastik parlaklık yok/);
+  assert.match(read("js/prompt.js"), /machina-exm\/machinas-ugc-studio \(MIT\)/);
+  assert.match(read("README.md"), /machina-exm\/machinas-ugc-studio \(MIT\)/);
+});
+
 test("pages deploy has no secrets and publishes only the static site", () => {
   const pages = read(".github/workflows/pages.yml");
   assert.match(pages, /actions\/deploy-pages@v4/);

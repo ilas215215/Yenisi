@@ -1,6 +1,8 @@
 /**
  * Deterministic product-video prompt templates.
  * No network, no storage. Same brief always returns the same text.
+ *
+ * Gerçekçilik kontrol listesi machina-exm/machinas-ugc-studio (MIT) kaynağından uyarlanmıştır.
  */
 
 const LIMITS = {
@@ -69,20 +71,20 @@ const CAMERA_LABEL = {
 
 const LIGHT_LABEL = {
   en: {
-    daylight: "soft daylight",
-    golden: "golden hour",
-    softbox: "studio softbox",
-    highkey: "bright high-key",
-    sidelight: "dramatic side light",
-    neon: "neon accent",
+    daylight: "soft daylight from a window to camera-left",
+    golden: "golden hour through a window with gentle real shadows",
+    softbox: "soft even light without plastic studio shine",
+    highkey: "bright high-key with visible texture",
+    sidelight: "soft side window light with natural shadow falloff",
+    neon: "a small practical neon accent with the rest of the room naturally lit",
   },
   tr: {
-    daylight: "yumuşak gün ışığı",
-    golden: "altın saat",
-    softbox: "stüdyo softbox",
-    highkey: "aydınlık high-key",
-    sidelight: "dramatik yan ışık",
-    neon: "neon vurgu",
+    daylight: "kameranın solundaki pencereden yumuşak gün ışığı",
+    golden: "pencereden altın saat ve yumuşak gerçek gölgeler",
+    softbox: "plastik stüdyo parıltısı olmayan yumuşak eşit ışık",
+    highkey: "dokusu görünen aydınlık high-key",
+    sidelight: "doğal gölge düşüşlü yumuşak yan pencere ışığı",
+    neon: "doğal aydınlık bir odada küçük pratik bir neon vurgu",
   },
 };
 
@@ -107,14 +109,34 @@ const MOOD_LABEL = {
 
 const STYLE_DESC = {
   en: {
-    ugc: "authentic creator UGC, phone-like clarity, a real room, slight imperfect movement",
-    studio: "premium studio commercial, controlled background, crisp detail",
-    lifestyle: "editorial lifestyle, a real place, the product used in context",
+    ugc: "authentic creator UGC, candid phone-camera clarity, a real room, slight imperfect movement",
+    studio: "premium studio commercial, controlled background, crisp but unretouched detail",
+    lifestyle: "editorial lifestyle, a lived-in real place, the product used in context",
   },
   tr: {
-    ugc: "samimi yaratıcı UGC, telefon netliği, gerçek bir oda, hafif kusurlu hareket",
-    studio: "premium stüdyo reklamı, kontrollü fon, net detay",
-    lifestyle: "editoryal yaşam tarzı, gerçek bir mekan, ürün kullanım halinde",
+    ugc: "samimi yaratıcı UGC, telefon kamerası netliği, gerçek bir oda, hafif kusurlu hareket",
+    studio: "premium stüdyo reklamı, kontrollü fon, net ama rötuşsuz detay",
+    lifestyle: "editoryal yaşam tarzı, yaşanmış gerçek bir mekan, ürün kullanım halinde",
+  },
+};
+
+// Positive cues only. Trigger phrases such as "8k" or "octane" are left out so the model does not latch onto them.
+const REALISM = {
+  en: {
+    ugc: "Realism: candid smartphone footage. Natural skin texture with visible pores, faint freckles, light under-eye creases, and subtle facial asymmetry. Loose flyaway hairs in the light. Slightly lived-in fabric with soft creases. Slight sensor grain, natural focus falloff, and a little everyday clutter behind. Zero studio gloss and no over-smoothing.",
+    lifestyle:
+      "Realism: a lived-in real place, with soft daylight from a window to camera-left mixed with a warm practical bulb in the background. Glass, cloth, metal, or wood keeps its real texture and small surface marks. If a person appears, keep visible pores, slight asymmetry, and flyaway hairs. No over-smoothing and no pristine empty studio.",
+    studio:
+      "Realism: the light can be controlled, but the product still reads as a real material. If a person appears, keep visible pores, faint creases, and slight asymmetry, with no airbrushed glow. Edges, texture, and small surface marks stay visible, with no plastic shine. No over-smoothing.",
+    ugcPhone: "The camera reads as a front-facing phone at about chest height.",
+  },
+  tr: {
+    ugc: "Gerçekçilik: samimi bir telefon çekimi. Doğal cilt dokusu; görünen gözenekler, hafif çiller, ince göz altı çizgileri ve hafif yüz asimetrisi. Işıkta uçuşan saç telleri. Biraz yaşanmış kumaş, yumuşak kırışıklıklar. Hafif sensör greni, doğal netlik düşüşü ve arkada küçük bir günlük dağınıklık. Stüdyo parıltısı yok, aşırı pürüzsüzlük yok.",
+    lifestyle:
+      "Gerçekçilik: yaşanmış gerçek bir mekanda, kameranın solundaki pencereden yumuşak gün ışığı, arkada sıcak bir ampul. Cam, kumaş, metal veya ahşap kendi dokusunu ve küçük yüzey izlerini korur. Kişi varsa gözenek, hafif asimetri ve uçuşan saç telleri kalsın. Aşırı pürüzsüzlük yok, tertemiz boş stüdyo yok.",
+    studio:
+      "Gerçekçilik: ışık kontrollü olsa da ürün gerçek malzemeden görünsün. Kişi varsa ciltte gözenek, ince çizgi ve hafif asimetri kalsın; rötuş parıltısı olmasın. Ürünün kenarları, dokusu ve küçük yüzey izleri okunsun; plastik parlaklık olmasın. Aşırı pürüzsüzlük yok.",
+    ugcPhone: "Kamera, göğüs hizasında önden bir telefon gibi okunur.",
   },
 };
 
@@ -245,19 +267,19 @@ function shotLine(language, beat, b) {
 
   if (language === "tr") {
     const lines = {
-      hook: `Özgün yetişkin sunucu, ${camera}, ${p} ürününü fark eder. ${cap(lighting, "tr")}, ${mood} his.`,
-      reveal: `${p} elde kadrajı doldurur; ${category} net okunur.`,
+      hook: `Özgün yetişkin sunucu, doğal cilt dokusu ve hafif yüz asimetrisiyle, ${camera}, ${p} ürününü fark eder. ${cap(lighting, "tr")}, ${mood} his.`,
+      reveal: `${p} elde kadrajı doldurur; gerçek malzeme dokusu okunur, ${category} net kalır.`,
       demo: `Tek harekette göster: ${sentence(benefit)}`,
-      reaction: `Sunucu, özgün bir yetişkin olarak, ${p} ürününe memnun ve net bakar.`,
+      reaction: `Sunucu, özgün bir yetişkin olarak, rötuşsuz ciltle ${p} ürününe memnun ve net bakar.`,
       cta: `${p} lense yaklaşır ve ürünle biter. Ek yazı yok.`,
-      hero: `${p} temiz sette ortada, ${lighting}, ${camera}. ${cap(mood, "tr")} renk.`,
-      macro: `Faydayı taşıyan detayın makrosu: ${sentence(benefit)}`,
+      hero: `${p} sette ortada, gerçek malzeme dokusuyla, ${lighting}, ${camera}. ${cap(mood, "tr")} renk. Plastik parlaklık yok.`,
+      macro: `Faydanın dayandığı gerçek yüzey detayının makrosu, aşırı pürüzsüz değil: ${sentence(benefit)}`,
       motion: `Ürün faydayı görünür kılar: ${sentence(benefit)}`,
       angle: `İkinci açı, ${camera}; ${category} silueti net kalsın.`,
       pack: `${p} için ortalanmış son paket planı. Bekle. Yazı ekleme.`,
-      place: `${audience} için gerçek bir mekan. ${cap(lighting, "tr")}, ${mood}. Marka kalabalığı yok.`,
+      place: `${audience} için yaşanmış, küçük bir günlük dağınıklığı olan gerçek bir mekan. ${cap(lighting, "tr")}, ${mood}. Marka kalabalığı yok.`,
       enter: `${p}, ${audience} uzanacakmış gibi sahneye girer.`,
-      use: `Ürün kullanılırken bu okunsun: ${sentence(benefit)}`,
+      use: `Ürün kullanılırken gerçek malzeme dokusuyla, aşırı pürüzsüz olmadan bu okunsun: ${sentence(benefit)}`,
       result: `Sakin bir sonuç, ${p} kadrajda, ${mood} his.`,
       close: `${p} üzerinde kapanış, ${camera}, sonda bekle.`,
     };
@@ -265,23 +287,31 @@ function shotLine(language, beat, b) {
   }
 
   const lines = {
-    hook: `Original adult presenter, ${camera}, notices ${p}. ${cap(lighting, "en")}, ${mood} tone.`,
-    reveal: `${p} fills the frame in hand; the ${category} reads clearly.`,
+    hook: `Original adult presenter with natural skin texture and slight facial asymmetry, ${camera}, notices ${p}. ${cap(lighting, "en")}, ${mood} tone.`,
+    reveal: `${p} fills the frame in hand with real material texture; the ${category} reads clearly.`,
     demo: `Show it in one action: ${sentence(benefit)}`,
-    reaction: `The presenter, still an original adult, looks at ${p}, pleased and specific.`,
+    reaction: `The presenter, still an original adult, looks at ${p} with unretouched skin, pleased and specific.`,
     cta: `Bring ${p} toward the lens and end on the product. No added text.`,
-    hero: `${p} centered on a clean set, ${lighting}, ${camera}. ${cap(mood, "en")} grade.`,
-    macro: `Macro of the detail behind the benefit: ${sentence(benefit)}`,
+    hero: `${p} centered on the set with real material texture, ${lighting}, ${camera}. ${cap(mood, "en")} grade. No plastic gloss.`,
+    macro: `Macro of the real surface detail behind the benefit, not over-smoothed: ${sentence(benefit)}`,
     motion: `The product makes the benefit obvious: ${sentence(benefit)}`,
     angle: `A second angle, ${camera}; keep the ${category} silhouette clear.`,
     pack: `Final centered pack shot of ${p}. Hold. No typography.`,
-    place: `A real setting for ${audience}. ${cap(lighting, "en")}, ${mood}. No brand clutter.`,
+    place: `A lived-in setting for ${audience}, with a little everyday clutter. ${cap(lighting, "en")}, ${mood}. No brand clutter.`,
     enter: `${p} enters the way ${audience} would reach for it.`,
-    use: `Use the product so this reads: ${sentence(benefit)}`,
+    use: `Use the product, with real material texture and no over-smoothing, so this reads: ${sentence(benefit)}`,
     result: `A quiet result, ${p} still in frame, ${mood} mood.`,
     close: `Close on ${p}, ${camera}, and hold to end.`,
   };
   return lines[beat];
+}
+
+function realismLine(brief) {
+  const line = REALISM[brief.language][brief.style];
+  if (brief.style === "ugc" && (brief.camera === "handheld" || brief.camera === "static")) {
+    return `${line} ${REALISM[brief.language].ugcPhone}`;
+  }
+  return line;
 }
 
 function buildHooks(b) {
@@ -359,6 +389,7 @@ function renderPrompt(brief, shots, hooks) {
       `Gösterilecek fayda: ${sentence(brief.benefit)}`,
       `İzleyici: ${brief.audience}.`,
       `Üslup: ${STYLE_DESC.tr[brief.style]}.`,
+      realismLine(brief),
       `Kamera: ${brief.cameraLabel}. Işık: ${brief.lightingLabel}. Ruh hali: ${brief.moodLabel}.`,
       "Konuşma olacaksa dili Türkçe. Kadraja altyazı, logo veya filigran çizme.",
       "",
@@ -366,7 +397,7 @@ function renderPrompt(brief, shots, hooks) {
       timeline,
       "",
       `İsteğe bağlı seslendirme: "${hooks[0]}"`,
-      "Sınırlar: fotogerçekçi; ürün formu her planda tutarlı; kişi varsa yalnızca özgün yetişkin; gerçek kişi benzerliği, çocuk, ünlü, üçüncü taraf logo, ekran yazısı, filigran veya telifli karakter yok.",
+      "Sınırlar: fotogerçekçi ve rötuşsuz; kişi varsa doğal cilt; gerçek ürün malzemesi; ürün formu her planda tutarlı; kişi varsa yalnızca özgün yetişkin; gerçek kişi benzerliği, çocuk, ünlü, üçüncü taraf logo, ekran yazısı, filigran veya telifli karakter yok; aşırı pürüzsüzlük, porselen cilt veya plastik parlaklık yok.",
     ].join("\n");
   }
 
@@ -376,6 +407,7 @@ function renderPrompt(brief, shots, hooks) {
     `Benefit to show: ${sentence(brief.benefit)}`,
     `Audience: ${brief.audience}.`,
     `Style: ${STYLE_DESC.en[brief.style]}.`,
+    realismLine(brief),
     `Camera: ${brief.cameraLabel}. Lighting: ${brief.lightingLabel}. Mood: ${brief.moodLabel}.`,
     "Spoken words, if any: English. Do not paint captions, logos, or watermarks into the picture.",
     "",
@@ -383,7 +415,7 @@ function renderPrompt(brief, shots, hooks) {
     timeline,
     "",
     `Optional voiceover: "${hooks[0]}"`,
-    "Constraints: photoreal; keep the product shape consistent; original adults only if a person appears; no real-person likeness, minors, celebrities, third-party logos, on-screen text, watermarks, or copyrighted characters.",
+    "Constraints: photoreal and unretouched; natural skin if a person appears; real product materials; keep the product shape consistent; original adults only if a person appears; no real-person likeness, minors, celebrities, third-party logos, on-screen text, watermarks, or copyrighted characters; no over-smoothing, porcelain skin, or plastic gloss.",
   ].join("\n");
 }
 

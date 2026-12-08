@@ -74,6 +74,14 @@ const UI = {
     privacy: "Runs in your browser. No account, no upload, no tracking.",
     built: "Built with Grok",
     kitLink: "Free Kit (PDF)",
+    realismTitle: "Realism checklist",
+    realismSkin: "Natural skin: pores, faint freckles, under-eye creases, slight asymmetry",
+    realismCamera: "Phone camera: light sensor grain, natural focus falloff, no over-smoothing",
+    realismLight: "Natural light: window daylight with a warm bulb behind",
+    realismProduct: "Product: real material texture, no plastic shine",
+    realismHint: "These notes are written into the prompt.",
+    credit:
+      "Gerçekçilik kontrol listesi machina-exm/machinas-ugc-studio (MIT) kaynağından uyarlanmıştır.",
   },
   tr: {
     docTitle: "AI Ürün Videosu Prompt Oluşturucu",
@@ -146,6 +154,14 @@ const UI = {
     privacy: "Tarayıcıda çalışır. Hesap, yükleme ve izleme yok.",
     built: "Grok ile hazırlandı",
     kitLink: "Ücretsiz Kit (PDF)",
+    realismTitle: "Gerçekçilik kontrol listesi",
+    realismSkin: "Doğal cilt: gözenek, hafif çil, göz altı çizgisi, hafif asimetri",
+    realismCamera: "Telefon kamerası: hafif sensör greni, doğal netlik düşüşü, aşırı pürüzsüzlük yok",
+    realismLight: "Doğal ışık: pencereden gün ışığı, arkada sıcak bir ampul",
+    realismProduct: "Ürün: gerçek malzeme dokusu, plastik parlaklık yok",
+    realismHint: "Bu maddeler üretilen prompta yazılır.",
+    credit:
+      "Gerçekçilik kontrol listesi machina-exm/machinas-ugc-studio (MIT) kaynağından uyarlanmıştır.",
   },
 };
 
