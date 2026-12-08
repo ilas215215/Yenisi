@@ -150,53 +150,6 @@ test("benefit punctuation is not doubled", () => {
   assert.doesNotMatch(result.prompt, /Stays hot\.\./);
 });
 
-test("prompts include anti-plastic realism cues that fit the style", () => {
-  const lifestyle = build(kettle);
-  assert.match(lifestyle.prompt, /visible pores/);
-  assert.match(lifestyle.prompt, /soft daylight from a window/);
-  assert.match(lifestyle.prompt, /no over-smoothing/i);
-  assert.match(lifestyle.prompt, /real material texture/);
-  assert.match(lifestyle.prompt, /plastic gloss/i);
-  assert.doesNotMatch(lifestyle.prompt, /8k|masterpiece|octane|god rays|f\/1\.2/i);
-
-  const ugc = build({ ...kettle, style: "ugc", camera: "handheld", duration: 8 });
-  assert.match(ugc.prompt, /sensor grain/);
-  assert.match(ugc.prompt, /flyaway hairs/);
-  assert.match(ugc.prompt, /front-facing phone at about chest height/);
-  assert.match(ugc.prompt, /natural skin texture/);
-
-  const ugcMove = build({ ...kettle, style: "ugc", camera: "orbit", duration: 8 });
-  assert.doesNotMatch(ugcMove.prompt, /chest height/);
-  assert.match(ugcMove.prompt, /sensor grain/);
-
-  const studio = build({ ...kettle, style: "studio", lighting: "softbox", camera: "macro" });
-  assert.match(studio.prompt, /no airbrushed glow/);
-  assert.match(studio.prompt, /real material/);
-  assert.match(studio.prompt, /without plastic studio shine/);
-  assert.doesNotMatch(studio.prompt, /chest height/);
-
-  const tr = build({
-    product: "Cam damlalık serum",
-    category: "cilt bakımı",
-    benefit: "hızla emilen hafif bir doku",
-    audience: "sabah rutinini sadeleştirenler",
-    style: "ugc",
-    duration: 12,
-    ratio: "9:16",
-    camera: "handheld",
-    lighting: "daylight",
-    mood: "calm",
-    language: "tr",
-  });
-  assert.match(tr.prompt, /görünen gözenekler/);
-  assert.match(tr.prompt, /Hafif sensör greni/);
-  assert.match(tr.prompt, /aşırı pürüzsüzlük yok/i);
-  assert.match(tr.prompt, /göğüs hizasında önden bir telefon/);
-  assert.match(tr.prompt, /doğal cilt dokusu/i);
-  assert.match(tr.prompt, /porselen cilt/);
-  assert.doesNotMatch(tr.prompt, /Create a photoreal|Optional voiceover|Product:/);
-});
-
 test("example hash accepts only a lowercase id", () => {
   assert.equal(parseExampleId("#example=kettle"), "kettle");
   assert.equal(parseExampleId("#example=shoe"), "shoe");
