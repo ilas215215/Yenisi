@@ -18,6 +18,10 @@ Paste the result into the video tool you already use — Grok Imagine, Seedance,
 
 The same inputs always produce the same text. Duration chooses the shot count: **3** shots at 5–6 seconds, **4** at 7–10 seconds, and **5** at 11–15 seconds. Style chooses the beats (UGC, studio, or lifestyle). The interface language and the prompt language are separate, so you can work in Turkish and still write an English prompt, or the other way around.
 
+Each prompt also asks for a less plastic picture: natural skin (pores, faint freckles, slight asymmetry), window light mixed with a warm practical bulb, phone-camera grain and focus falloff on UGC, and real material texture on the product. Over-smoothing, porcelain skin, and plastic shine are called out as things to avoid. A short checklist on the page lists the same notes. Handheld and locked-off UGC adds a front-facing phone at about chest height.
+
+Gerçekçilik kontrol listesi machina-exm/machinas-ugc-studio (MIT) kaynağından uyarlanmıştır.
+
 ## Run locally
 
 There is no install and no build. Node and the browser never download packages for this app.
@@ -71,6 +75,10 @@ This showcase was built with Grok.
 **Ne bu?**
 
 Shopify ve diğer e-ticaret satıcılarının kısa dikey ürün reklamları için video araçlarına (Grok Imagine, Seedance, Kling, Veo ve benzerleri) yapıştıracağı düzenli bir prompt, 3–5 planlık bir çekim listesi ve 3 kanca cümlesi yazmasına yardım eden statik bir sayfa. Metin tarayıcıda, aynı girdilerle her zaman aynı sonucu verecek şekilde kurulur. Bir yapay zeka API’si çağrılmaz ve video üretilmez.
+
+Prompt, kişiyi ve ürünü plastik görünümden uzak tutacak notlar da içerir: doğal cilt dokusu, pencere ışığı, telefon kamerası kusurları ve gerçek malzeme. Aşırı pürüzsüzlük istenmez. Aynı maddeler sayfada kısa bir kontrol listesi olarak durur.
+
+Gerçekçilik kontrol listesi machina-exm/machinas-ugc-studio (MIT) kaynağından uyarlanmıştır.
 
 Ekran görüntüsü yukarıdadır. Ücretsiz kit: [AI ile Ürün Videosu / UGC Kiti (PDF)](kit/AI-Urun-Videosu-UGC-Kiti.pdf).
 

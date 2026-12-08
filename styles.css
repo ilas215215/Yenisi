@@ -168,6 +168,18 @@ h1 {
   font-size: 13px;
 }
 
+.checklist {
+  margin: 0;
+  padding: 0 0 0 1.15em;
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 400;
+}
+
+.checklist li {
+  margin: 0 0 6px;
+}
+
 .presets {
   display: flex;
   flex-wrap: wrap;
@@ -381,6 +393,10 @@ footer {
 
 footer p {
   margin: 0;
+}
+
+footer p:last-child {
+  flex-basis: 100%;
 }
 
 .noscript {
